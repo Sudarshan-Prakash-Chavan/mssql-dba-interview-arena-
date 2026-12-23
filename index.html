@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="An advanced SQL Server DBA interview game with scenario questions and hands-on T-SQL labs.">
+  <title>MSSQL DBA Interview Arena</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="eyebrow">T-SQL • HA/DR • Performance • Internals</div>
+    <h1>MSSQL DBA <span>Interview Arena</span></h1>
+    <p>Level up through real-world incidents, interview challenges and hands-on SQL labs.</p>
+    <div class="hero-meta"><span>Advanced level</span><span>Self-paced</span><span>Runs in your browser</span></div>
+  </header>
+  <main>
+    <section class="dashboard">
+      <div><small>YOUR SCORE</small><strong id="score">0</strong></div>
+      <div><small>COMPLETED</small><strong id="completed">0 / 12</strong></div>
+      <div><small>STREAK</small><strong id="streak">0</strong></div>
+      <button id="reset" class="ghost">Reset progress</button>
+    </section>
+    <nav class="tabs" aria-label="Game modes">
+      <button class="tab active" data-mode="quiz">Interview rounds</button>
+      <button class="tab" data-mode="labs">Hands-on labs</button>
+      <button class="tab" data-mode="rapid">Rapid fire</button>
+    </nav>
+    <section id="quizView" class="view">
+      <div class="section-heading"><div><div class="eyebrow">ROUND 01–12</div><h2>Choose your challenge</h2></div><span id="progressLabel">0% complete</span></div>
+      <div id="questionGrid" class="question-grid"></div>
+      <article id="questionPanel" class="panel hidden">
+        <div class="panel-top"><span id="category" class="pill"></span><span id="difficulty" class="difficulty">ADVANCED</span></div>
+        <h2 id="questionTitle"></h2>
+        <p id="scenario" class="scenario"></p>
+        <div id="answers" class="answers"></div>
+        <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+        <div class="panel-actions"><button id="backToGrid" class="ghost">All challenges</button><button id="nextQuestion" class="primary" disabled>Next challenge →</button></div>
+      </article>
+    </section>
+    <section id="labsView" class="view hidden">
+      <div class="section-heading"><div><div class="eyebrow">PRACTICE ZONE</div><h2>Hands-on SQL labs</h2></div><span>Read • Run • Explain</span></div>
+      <p class="muted">These are safe practice scripts. Run them only in a disposable lab database, never directly in production.</p>
+      <div id="labs"></div>
+    </section>
+    <section id="rapidView" class="view hidden">
+      <div class="section-heading"><div><div class="eyebrow">NO MULTIPLE CHOICE</div><h2>Rapid-fire interview</h2></div><span>Explain out loud</span></div>
+      <article class="panel rapid-panel"><div class="panel-top"><span class="pill">Random prompt</span><span class="difficulty">60-SECOND ANSWER</span></div><h2 id="rapidQuestion">Press the button to get a prompt.</h2><p id="rapidHint" class="muted"></p><button id="newRapid" class="primary">New prompt ↻</button></article>
+    </section>
+  </main>
+  <footer>Built for learning. Validate every command against your SQL Server version and environment.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
